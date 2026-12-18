@@ -1,198 +1,49 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cooggle Plus - Log in or sign up</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#f0f2f5;color:#1c1e21}
-button{cursor:pointer}body.dark{background:#18191a;color:#e4e6eb}body.dark .card,body.dark header{background:#242526;color:#e4e6eb}
-#opening{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#opening img{width:min(420px,86vw);mix-blend-mode:multiply}
-.name{font-family:Poppins;font-weight:900;color:#d92323;letter-spacing:-1.5px}
-#loginPage{min-height:100vh;display:flex;flex-direction:column}
-.loginWrap{flex:1;display:flex;align-items:center;justify-content:center;gap:70px;padding:40px 20px;max-width:1100px;margin:auto;width:100%}
-.leftSide{max-width:500px}.leftSide img{width:210px;mix-blend-mode:multiply;margin-bottom:-25px}
-.leftSide h1{font-size:62px;margin:0}.leftSide p{font-size:26px;line-height:1.3;margin-top:8px}
-.loginBox{background:#fff;width:400px;max-width:100%;border-radius:10px;padding:18px;box-shadow:0 4px 22px rgba(0,0,0,.18);text-align:center}
-.loginBox input,.modalCard input,.modalCard select{width:100%;padding:14px;margin:7px 0;border:1px solid #dddfe2;border-radius:7px;font-size:16px;background:#fff}
-.loginBox input:focus,.modalCard input:focus{outline:2px solid #d92323;border-color:#d92323}
-.btn{width:100%;padding:13px;border:0;border-radius:7px;background:#d92323;color:#fff;font-weight:900;font-size:19px;margin-top:8px}
-.btnGreen{background:#42b72a;font-size:16px;width:auto;padding:13px 24px}
-.btnLight{background:#e7f3ff;color:#b71c1c;font-size:15px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Trebuchet MS,Arial,sans-serif;background:#f6e8ea;color:#2b0a10}
+button{cursor:pointer}
+.name{font-family:Georgia,serif;font-weight:900;color:#800020;letter-spacing:-1px}
+#opening{position:fixed;inset:0;background:#fff7f8;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#opening img{width:min(400px,85vw)}
+.loginWrap{min-height:calc(100vh - 120px);display:flex;align-items:center;justify-content:center;gap:60px;padding:35px 20px;max-width:1050px;margin:auto;background:linear-gradient(135deg,#f6e8ea,#fff)}
+.left{max-width:480px}
+.left img{width:190px;margin-bottom:-20px}
+.left h1{font-size:60px;margin:0}
+.left p{font-size:25px;line-height:1.3;color:#4a1520}
+.box{background:#fff;width:395px;max-width:100%;border-radius:14px;padding:18px;box-shadow:0 8px 28px rgba(128,0,32,.25);text-align:center;border-top:6px solid #800020}
+.box input,.modal input,.modal select{width:100%;padding:14px;margin:7px 0;border:1px solid #e3c2c9;border-radius:9px;font-size:16px}
+.btn{width:100%;padding:13px;border:0;border-radius:9px;background:linear-gradient(180deg,#c2183a,#800020);color:#fff;font-weight:900;font-size:19px;margin-top:8px}
+.green{background:linear-gradient(180deg,#a4133c,#800020);font-size:16px;width:auto;padding:13px 24px}
+.light{background:#fbe9ed;color:#800020;font-size:15px}
 .social{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.social button{padding:11px;border:1px solid #ddd;border-radius:7px;background:#fff;font-weight:bold}
-.line{border-top:1px solid #dadde1;margin:18px 0}
-.footer{background:#fff;padding:24px 20px 34px;color:#737373;font-size:13px;line-height:2}
-.footerInner{max-width:1000px;margin:auto}.footer span{margin-right:18px;cursor:pointer}.footer span:hover{text-decoration:underline}
-#mainPage{display:none}
-header{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;gap:16px;padding:8px 18px;box-shadow:0 1px 8px rgba(0,0,0,.15)}
-header .logo{width:46px;height:46px;object-fit:contain;mix-blend-mode:multiply}
-.search{flex:1;max-width:320px}.search input{width:100%;padding:11px 16px;border:0;border-radius:24px;background:#f0f2f5}
-.navIcons{display:flex;gap:10px;margin-left:auto;align-items:center}
-.circleBtn{width:42px;height:42px;border-radius:50%;background:#e4e6eb;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
-.profile{width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#ff5252,#b71c1c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:900;overflow:hidden;cursor:pointer;flex-shrink:0}
+.social button{padding:11px;border:1px solid #e3c2c9;border-radius:9px;background:#fff;font-weight:bold;color:#800020}
+.line{border-top:1px solid #ecd0d6;margin:18px 0}
+.footer{background:#fff;padding:22px;color:#7a4a54;font-size:13px;line-height:2}
+.footer div{max-width:1000px;margin:auto}
+.footer span{margin-right:16px}
+#main{display:none}
+header{position:sticky;top:0;background:#800020;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:10}
+header .name{color:#fff}
+header img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.search{flex:1;max-width:320px}
+.search input{width:100%;padding:11px 16px;border:0;border-radius:24px;background:#fff}
+.icons{margin-left:auto;display:flex;gap:10px;align-items:center}
+.circle{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.profile{width:42px;height:42px;border-radius:50%;background:#c2183a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;cursor:pointer;flex-shrink:0;border:2px solid #fff}
 .profile img{width:100%;height:100%;object-fit:cover}
-.wrap{max-width:1150px;margin:auto;display:grid;grid-template-columns:280px 1fr 320px;gap:20px;padding:18px}
-.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 5px rgba(0,0,0,.12)}
-.menuRow{padding:11px;border-radius:8px;cursor:pointer;font-weight:600}.menuRow:hover{background:#f0f2f5}
-textarea{width:100%;padding:12px;border:0;border-radius:22px;background:#f0f2f5;resize:none;font-size:16px}
-.postBtn{background:#d92323;color:#fff;border:0;padding:10px 22px;border-radius:8px;font-weight:bold;float:right}
-.act{border:0;background:transparent;padding:9px 14px;border-radius:7px;font-weight:bold;color:#65676b}.act:hover{background:#f0f2f5}.act.red{color:#d92323}
-.chatBox{height:220px;overflow:auto;background:#f7f7f7;border-radius:10px;padding:10px;color:#222}
-.msg{background:#ffe3e3;padding:8px 11px;border-radius:16px;margin:7px 0}
-.modal{display:none;position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:80;align-items:center;justify-content:center;padding:16px}
-.modalCard{background:#fff;color:#222;width:min(440px,100%);border-radius:10px;box-shadow:0 8px 35px rgba(0,0,0,.3);padding:20px;max-height:94vh;overflow:auto}
+.wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:260px 1fr 300px;gap:18px;padding:18px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(128,0,32,.12)}
+.menu{padding:11px;border-radius:9px;font-weight:600;cursor:pointer}
+.menu:hover{background:#fbe9ed}
+textarea{width:100%;padding:12px;border:0;border-radius:20px;background:#f6e8ea;resize:none;font-size:16px}
+.postBtn{background:#800020;color:#fff;border:0;padding:10px 22px;border-radius:9px;font-weight:bold;float:right}
+.act{border:0;background:none;padding:9px 13px;font-weight:bold;color:#7a4a54;cursor:pointer}
+.act.red{color:#c2183a}
+.chat{height:210px;overflow:auto;background:#fff7f8;border-radius:10px;padding:10px}
+.msg{background:#fbe9ed;padding:8px 11px;border-radius:16px;margin:7px 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(43,10,16,.45);z-index:80;align-items:center;justify-content:center;padding:16px}
+.modalCard{background:#fff;width:min(440px,100%);border-radius:14px;box-shadow:0 8px 35px rgba(0,0,0,.3);padding:20px;max-height:94vh;overflow:auto;border-top:6px solid #800020}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.small{font-size:12px;color:#606770;line-height:1.5}
-@media(max-width:900px){.loginWrap{flex-direction:column;gap:18px;text-align:center}.leftSide h1{font-size:46px}.leftSide p{font-size:20px}.wrap{grid-template-columns:1fr}.side,.search{display:none}}
-</style></head><body>
-
-<div id="opening"><img src="opening.png"><div class="name" style="font-size:52px;">Cooggle Plus</div><div style="color:#777;">Welcome...</div></div>
-
-<div id="loginPage">
-<div class="loginWrap">
-<div class="leftSide">
-<img src="logo.png">
-<h1 class="name">Cooggle Plus</h1>
-<p>Cooggle Plus helps you connect and share with the people in your life.</p>
-</div>
-
-<div class="loginBox">
-<input id="uid" placeholder="Email address or phone number">
-<input id="pass" type="password" placeholder="Password">
-<input id="otpInput" placeholder="OTP yahan likho" style="display:none;">
-<div id="msg" style="min-height:22px;font-weight:bold;"></div>
-<button class="btn" onclick="login()">Log in</button>
-<div style="margin-top:14px;color:#d92323;cursor:pointer;font-size:14px;" onclick="forgot()">Forgotten password?</div>
-<div class="line"></div>
-<button class="btn btnGreen" onclick="openModal('signupBox')">Create new account</button>
-<div class="social">
-<button onclick="socialLogin('Google')">🔵 Google</button>
-<button onclick="socialLogin('Facebook')">🔷 Facebook</button>
-<button onclick="sendOTP('Mobile')">📱 Mobile OTP</button>
-<button onclick="sendOTP('Email')">✉️ Email OTP</button>
-</div>
-<button class="btn btnLight" onclick="sendOTP('WhatsApp')">💬 WhatsApp OTP</button>
-</div>
-</div>
-
-<div class="footer"><div class="footerInner">
-<span>English (UK)</span><span>Hindi</span><span>Urdu</span><span>ਪੰਜਾਬੀ</span><span>বাংলা</span><span>தமிழ்</span><span>తెలుగు</span><span>मराठी</span><span>ગુજરાતી</span>
-<div class="line" style="margin:10px 0;"></div>
-<span>Sign Up</span><span>Log In</span><span>Messenger</span><span>Cooggle Plus Lite</span><span>Video</span><span>Places</span><span>Games</span><span>Marketplace</span><span>Groups</span><span>Jobs</span><span>Settings</span><span>Privacy</span><span>Terms</span><span>Help</span>
-<br><b>Daddy Verification © 2026</b> &nbsp;|&nbsp; Copyrights © 2026 Syed Faisal Abbas. All Rights Reserved.
-</div></div>
-</div>
-
-<div id="mainPage">
-<header>
-<div style="display:flex;align-items:center;gap:8px;"><img class="logo" src="logo.png"><div class="name" style="font-size:25px;white-space:nowrap;">Cooggle Plus</div></div>
-<div class="search"><input placeholder="Search Cooggle Plus"></div>
-<div class="navIcons">
-<div class="circleBtn" onclick="alert('Messenger jald aa raha hai')">💬</div>
-<div class="circleBtn" onclick="alert('Koi nayi notification nahi hai')">🔔</div>
-<div class="circleBtn" onclick="openModal('settingsBox')">⚙️</div>
-<div class="profile" id="profileCircle" onclick="dpFile.click()" title="DP badlo">F</div>
-<input type="file" id="dpFile" accept="image/*" hidden onchange="changeDP(event)">
-</div></header>
-
-<div class="wrap">
-<div class="side"><div class="card">
-<div class="menuRow" onclick="dpFile.click()">👤 <span id="sideName">Profile</span></div>
-<div class="menuRow">👥 Friends</div><div class="menuRow">👨‍👩‍👧 Groups</div>
-<div class="menuRow">📺 Watch</div><div class="menuRow">🛒 Marketplace</div>
-<div class="menuRow">🕐 Memories</div><div class="menuRow">🔖 Saved</div>
-<div class="menuRow" onclick="openModal('settingsBox')">⚙️ Settings</div>
-</div></div>
-
-<div>
-<div class="card"><b id="welcome">Welcome</b><br><br>
-<textarea id="postText" rows="2" placeholder="What's on your mind?"></textarea>
-<div class="line" style="margin:12px 0;"></div>
-<button class="act">📹 Live video</button><button class="act">📷 Photo/video</button><button class="act">😊 Feeling</button>
-<button class="postBtn" onclick="addPost()">Post</button><div style="clear:both"></div></div>
-<div id="posts"></div>
-</div>
-
-<div class="side"><div class="card"><b>Contacts · Hangouts</b><br><br>
-<div class="chatBox" id="chatBox"><div class="msg"><b>Cooggle Plus:</b> Welcome bhai! 👋</div></div><br>
-<input id="chatInput" placeholder="Aa Message likho" style="width:72%;padding:10px;border:0;border-radius:20px;background:#f0f2f5;">
-<button class="postBtn" onclick="sendChat()">Send</button><div style="clear:both"></div></div>
-<div class="small">Privacy · Terms · Advertising · Cookies ·<br><b>Daddy Verification © 2026</b></div></div>
-</div></div>
-
-<div class="modal" id="signupBox"><div class="modalCard">
-<div style="display:flex;justify-content:space-between;align-items:start;"><div><div style="font-size:30px;font-weight:900;">Sign Up</div><div style="color:#606770;">It's quick and easy.</div></div><span style="font-size:26px;cursor:pointer;" onclick="closeModal('signupBox')">✕</span></div>
-<div class="line"></div>
-<div class="two"><input id="firstName" placeholder="First name"><input id="surname" placeholder="Surname"></div>
-<input id="signupId" placeholder="Mobile number or email address">
-<input id="signupPass" type="password" placeholder="New password">
-<label class="small">Date of birth</label><input type="date" id="dob">
-<label class="small">Gender</label>
-<div class="two"><select id="gender"><option>Female</option><option>Male</option><option>Custom</option></select><input placeholder="Pronoun (optional)"></div>
-<p class="small">Sign Up dabane se tum Cooggle Plus ke Terms, Privacy Policy aur Cookies Policy se agree karte ho. Email diya hai to verify karne ke liye OTP aayega.</p>
-<div id="signupMsg" style="font-weight:bold;min-height:22px;"></div>
-<input id="verifyOtp" placeholder="Email / Mobile verify OTP" style="display:none;">
-<button class="btn btnGreen" style="width:70%;" onclick="manualSignup()">Sign Up</button>
-<button class="btn btnLight" onclick="verifySignup()">Verify Email / Mobile</button>
-<div class="social"><button onclick="socialLogin('Google')">🔵 Google se Sign Up</button><button onclick="socialLogin('Facebook')">🔷 Facebook se Sign Up</button></div>
-</div></div>
-
-<div class="modal" id="settingsBox"><div class="modalCard" style="text-align:center;">
-<div class="name" style="font-size:28px;">⚙️ Settings</div>
-<div class="profile" id="settingsDP" style="width:86px;height:86px;font-size:34px;margin:14px auto;" onclick="dpFile.click()">F</div>
-<button class="btn btnLight" onclick="dpFile.click()">📷 DP Change karo</button>
-<input id="newName" placeholder="Apna naya naam">
-<button class="btn" onclick="saveName()">Naam Save karo</button>
-<button class="btn btnLight" onclick="document.body.classList.toggle('dark')">🌙 Dark Mode On / Off</button>
-<button class="btn btnLight" onclick="location.reload()">🚪 Log Out</button>
-<button class="btn" onclick="closeModal('settingsBox')">Band karo</button>
-<p class="small"><b>Daddy Verification</b> · Cooggle Plus</p>
-</div></div>
-
-<script>
-setTimeout(()=>opening.style.display='none',2600);
-let users=JSON.parse(localStorage.getItem('cpUsers')||'{}'),currentUser='',generatedOTP='',signupOTP='',pendingUser='';
-function openModal(id){document.getElementById(id).style.display='flex';}
-function closeModal(id){document.getElementById(id).style.display='none';}
-function showMsg(t,c){msg.style.color=c;msg.innerText=t;}
-function manualSignup(){
- let name=(firstName.value+' '+surname.value).trim(),id=signupId.value.trim(),p=signupPass.value.trim();
- if(!firstName.value.trim()||!id||!p){signupMsg.style.color='red';signupMsg.innerText='Naam, Mobile/Email aur Password zaruri hai';return;}
- if(users[id]){signupMsg.style.color='red';signupMsg.innerText='Ye account pehle se hai, Log in karo';return;}
- pendingUser=id;users[id]=p;localStorage.setItem('cpUsers',JSON.stringify(users));
- localStorage.setItem('cpName_'+id,name);
- signupOTP=String(Math.floor(1000+Math.random()*9000));verifyOtp.style.display='block';
- signupMsg.style.color='green';signupMsg.innerText='Account ban gaya! Verify OTP: '+signupOTP;}
-function verifySignup(){
- if(verifyOtp.value.trim()!==signupOTP){signupMsg.style.color='red';signupMsg.innerText='OTP galat hai';return;}
- closeModal('signupBox');enterApp(pendingUser);}
-function login(){
- if(generatedOTP&&otpInput.value.trim()===generatedOTP)return enterApp(uid.value.trim());
- if(users[uid.value.trim()]!==pass.value.trim())return showMsg('Email/Mobile ya Password galat hai','red');
- enterApp(uid.value.trim());}
-function sendOTP(type){
- if(!uid.value.trim())return showMsg('Pehle Mobile number ya Email likho','red');
- generatedOTP=String(Math.floor(1000+Math.random()*9000));otpInput.style.display='block';
- showMsg(type+' Test OTP: '+generatedOTP,'green');}
-function forgot(){showMsg(uid.value.trim()?'Reset OTP ke liye OTP button dabao':'Pehle Email ya Mobile likho','red');}
-function socialLogin(app){let name=prompt(app+' account ka naam likho:');if(name)enterApp(name);}
-function enterApp(id){currentUser=localStorage.getItem('cpName_'+id)||id;
- loginPage.style.display='none';mainPage.style.display='block';
- welcome.innerText="What's on your mind, "+currentUser+"?";sideName.innerText=currentUser;newName.value=currentUser;loadDP();}
-function loadDP(){let dp=localStorage.getItem('cpDP_'+currentUser);
- if(dp){profileCircle.innerHTML='<img src="'+dp+'">';settingsDP.innerHTML='<img src="'+dp+'">';}
- else{profileCircle.innerText=currentUser[0].toUpperCase();settingsDP.innerText=currentUser[0].toUpperCase();}}
-function changeDP(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
- r.onload=()=>{localStorage.setItem('cpDP_'+currentUser,r.result);loadDP();alert('DP badal gayi! ✅');};r.readAsDataURL(f);}
-function saveName(){if(!newName.value.trim())return;currentUser=newName.value.trim();
- welcome.innerText="What's on your mind, "+currentUser+"?";sideName.innerText=currentUser;loadDP();alert('Naam save ho gaya! ✅');}
-let count=128;
-function postHTML(t){return `<div class="card"><div style="display:flex;gap:11px;align-items:center;"><div class="profile">F</div><div><b>Syed Faisal Abbas</b><br><small style="color:#65676b;">Just now · 🌍</small></div></div><p style="font-size:16px;line-height:1.5;">${t}</p><div style="color:#65676b;font-size:14px;">👍❤️ <span>${count}</span></div><div class="line" style="margin:10px 0;"></div><button class="act" onclick="this.classList.toggle('red');this.innerText=this.classList.contains('red')?'👍 +1 '+(++count):'👍 Like'">👍 Like</button><button class="act" onclick="alert('Comment jald aa raha hai')">💬 Comment</button><button class="act" onclick="navigator.share?navigator.share({title:'Cooggle Plus',url:location.href}):alert(location.href)">↗ Share</button></div>`;}
-posts.innerHTML=postHTML('Welcome to <b style="color:#d92323;">Cooggle Plus</b> ❤️<br>Ye meri apni banayi hui website hai.');
-function addPost(){if(!postText.value.trim())return;posts.innerHTML=postHTML(postText.value)+posts.innerHTML;postText.value='';}
-function sendChat(){if(!chatInput.value.trim())return;
- chatBox.innerHTML+=`<div class="msg"><b>Tum:</b> ${chatInput.value}</div>`;chatInput.value='';
- setTimeout(()=>{chatBox.innerHTML+=`<div class="msg"><b>Cooggle Plus:</b> Bahut badhiya! 😊</div>`;chatBox.scrollTop=chatBox.scrollHeight;},700);}
-chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
-</script></body></html>
+.small{font-size:12px;color:#7a4a54;line-height:1.5}
+@media(max-width:900px){.loginWrap{flex-direction:column;gap:15px;text-align:center}.left h1{font-size:46px}.left p{font-size:20px}.wrap{grid-template-columns:1fr}.side,.search{display:none}}
+</style>
