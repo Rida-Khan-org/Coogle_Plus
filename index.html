@@ -1,5 +1,137 @@
-<!--
-  Foodle+ 2014 Replica
-  Author: Syed Faisal Abbas
-  Copyrights © 2026 Syed Faisal Abbas. All Rights Reserved.
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coogle Plus</title>
+<meta name="author" content="Syed Faisal Abbas">
+<meta name="copyright" content="Copyrights © 2026 Syed Faisal Abbas">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',Arial,sans-serif}
+body{background:#e5e5e5}
+.coogle-font{font-family:'Poppins',Arial,sans-serif;font-weight:900;letter-spacing:-1px;background:linear-gradient(180deg,#ff6b6b,#d92323 45%,#b71c1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 3px rgba(183,28,28,.35))}
+.coogle-btn{background:linear-gradient(180deg,#ff5252,#d92323 55%,#b71c1c);color:#fff;font-family:'Poppins',Arial,sans-serif;font-weight:800;border:0;cursor:pointer;box-shadow:0 7px 0 #7f0000,0 14px 22px rgba(217,35,35,.4)}
+header{background:#fff;height:68px;display:flex;align-items:center;padding:0 15px;gap:15px;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.search{flex:1;display:flex;max-width:600px}
+.search input{flex:1;padding:10px 16px;border:1px solid #ccc;border-radius:20px 0 0 20px;outline:0}
+.search button{background:linear-gradient(180deg,#ff5252,#b71c1c);color:#fff;border:0;padding:0 22px;border-radius:0 20px 20px 0;cursor:pointer}
+.layout{display:flex;max-width:1100px;margin:88px auto 0;padding:0 12px;gap:18px}
+.sidebar{width:175px}.sidebar a{display:block;padding:11px;color:#333;text-decoration:none;font-size:14px;border-radius:8px}
+.sidebar a.active{background:#fff;color:#d92323;font-weight:700}
+.feed{flex:1;max-width:580px}
+.card{background:#fff;padding:18px;margin-bottom:18px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#ff5252,#b71c1c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-family:'Poppins';font-weight:800}
+.post-img{height:260px;background:linear-gradient(135deg,#ff5252,#d92323,#b71c1c);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;border-radius:12px;margin-top:14px}
+.plusone{background:#fff5f5;border:1px solid #ffcdd2;color:#d92323;padding:7px 16px;border-radius:20px;cursor:pointer;font-weight:800;margin-top:14px}
+.plusone.active{background:linear-gradient(180deg,#ff5252,#b71c1c);color:#fff}
+.comment{width:100%;margin-top:12px;padding:10px 14px;border:1px solid #ddd;border-radius:20px;outline:0}
+.hangouts{position:fixed;right:15px;bottom:0;width:275px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 0 18px rgba(0,0,0,.3);overflow:hidden;z-index:20}
+.hang-head{background:linear-gradient(180deg,#34c759,#1e8e3e);color:#fff;padding:13px;font-family:'Poppins';font-weight:800;cursor:pointer}
+.chat-box{height:220px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 12px;border-radius:15px;font-size:13px}
+.me{background:#ffecec;align-self:flex-end}.other{background:#f1f1f1;align-self:flex-start}
+.chat-input{display:flex;border-top:1px solid #eee}
+.chat-input input{flex:1;border:0;padding:12px;outline:0}
+.chat-input button{border:0;background:#fff;color:#1e8e3e;font-weight:800;padding:0 14px;cursor:pointer}
+.input{width:100%;padding:15px;margin-bottom:12px;border:2px solid #f3d9d9;border-radius:14px;font-size:16px;box-shadow:inset 0 3px 6px rgba(0,0,0,.07);outline:0}
+@media(max-width:800px){.sidebar{display:none}}
+</style>
+</head>
+<body>
+
+<!-- OPENING PAGE -->
+<div id="openingPage" style="position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#fff,#ffecec 55%,#ffcdd2);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;">
+<img src="logo.png" alt="Coogle Plus" style="width:260px;height:260px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 25px 25px rgba(183,28,28,.4));">
+<div class="coogle-font" style="font-size:56px;line-height:1;">Coogle Plus</div>
+<p style="color:#777;margin-top:12px;font-family:'Poppins';font-weight:600;">Welcome</p>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" style="position:fixed;inset:0;background:linear-gradient(135deg,#2b0a0a,#d92323,#ff7a59);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;">
+<div style="background:rgba(255,255,255,.97);padding:42px 38px;width:100%;max-width:460px;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.5);text-align:center;">
+<img src="logo.png" alt="Coogle Plus" style="width:190px;height:190px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 18px 18px rgba(183,28,28,.35));">
+<div class="coogle-font" style="font-size:44px;line-height:1.1;">Coogle Plus</div>
+<p style="color:#666;font-size:15px;margin:8px 0 24px;">Sign in to continue to Coogle Plus</p>
+<input id="userId" class="input" placeholder="Login ID / Email">
+<input id="userPass" class="input" type="password" placeholder="Password">
+<button class="coogle-btn" onclick="login()" style="width:100%;padding:15px;border-radius:14px;font-size:17px;">Sign in</button>
+<button onclick="signup()" style="width:100%;padding:15px;background:#fff;color:#d92323;border:2px solid #d92323;border-radius:14px;font-family:'Poppins';font-weight:800;font-size:16px;cursor:pointer;margin-top:14px;box-shadow:0 6px 0 #ffcdd2;">Create new ID</button>
+<p id="loginMsg" style="font-size:14px;margin-top:14px;font-weight:700;"></p>
+<p style="color:#999;font-size:12px;margin-top:22px;">Copyrights © 2026 Syed Faisal Abbas<br>Author: Syed Faisal Abbas</p>
+</div>
+</div>
+
+<!-- MAIN PAGE -->
+<header>
+<div style="display:flex;align-items:center;gap:9px;">
+<img src="logo.png" alt="Coogle Plus" style="width:52px;height:52px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 5px 6px rgba(183,28,28,.35));">
+<div class="coogle-font" style="font-size:28px;white-space:nowrap;">Coogle Plus</div>
+</div>
+<div class="search"><input placeholder="Search Coogle Plus"><button>🔍</button></div>
+<div style="font-size:22px;">🔔</div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<a class="active" href="#">🏠 Home</a><a href="#">👤 Profile</a><a href="#">👥 People</a>
+<a href="#">🖼 Photos</a><a href="#">👨‍👩‍👧 Communities</a><a href="#">📅 Events</a>
+<a href="#">💬 Hangouts</a><a href="#">⚙ Settings</a>
+</aside>
+<main class="feed">
+<div class="card" style="color:#999;">Share what's new...</div>
+<div class="card">
+<div style="display:flex;gap:12px;align-items:center;">
+<div class="avatar">F</div>
+<div><b style="font-size:14px;">Syed Faisal Abbas</b><br><span style="color:#999;font-size:12px;">Shared publicly</span></div>
+</div>
+<p style="margin-top:14px;font-size:14px;line-height:1.5;">Welcome to Coogle Plus. Circles, +1 aur Hangouts, sab wapas aa gaya!</p>
+<div class="post-img"><img src="logo.png" style="width:150px;height:150px;object-fit:contain;mix-blend-mode:screen;"><div style="font-family:'Poppins';font-weight:900;font-size:32px;">Coogle Plus</div></div>
+<button class="plusone" onclick="plusOne(this)">+1 <span>128</span></button>
+<input class="comment" placeholder="Add a comment...">
+</div>
+<footer style="text-align:center;padding:20px;color:#777;font-size:13px;margin-bottom:75px;">
+Copyrights © 2026 Syed Faisal Abbas. All Rights Reserved.<br>Author: Syed Faisal Abbas
+</footer>
+</main>
+</div>
+
+<div class="hangouts">
+<div class="hang-head" onclick="toggleChat()">💬 Hangouts ▾</div>
+<div id="chatArea">
+<div class="chat-box" id="chatBox">
+<div class="msg other">Hi! Hangouts yaad hai?</div>
+<div class="msg me">Bilkul, Coogle Plus aa gaya!</div>
+</div>
+<div class="chat-input"><input id="msgInput" placeholder="Send a message..." onkeydown="if(event.key=='Enter')sendMsg()"><button onclick="sendMsg()">Send</button></div>
+</div>
+</div>
+
+<script>
+setTimeout(function(){
+document.getElementById('openingPage').style.display='none';
+document.getElementById('loginPage').style.display='flex';
+},2500);
+function signup(){
+let id=document.getElementById('userId').value.trim(),pass=document.getElementById('userPass').value.trim(),msg=document.getElementById('loginMsg');
+if(!id||!pass){msg.style.color='#d92323';msg.textContent='ID aur Password dono bharo';return;}
+localStorage.setItem('coogle_id',id);localStorage.setItem('coogle_pass',pass);
+msg.style.color='green';msg.textContent='ID ban gayi! Ab Sign in karo';
+}
+function login(){
+let id=document.getElementById('userId').value.trim(),pass=document.getElementById('userPass').value.trim();
+if(id===localStorage.getItem('coogle_id')&&pass===localStorage.getItem('coogle_pass')){
+document.getElementById('loginPage').style.display='none';
+}else{let msg=document.getElementById('loginMsg');msg.style.color='#d92323';msg.textContent='Galat ID ya Password hai';}
+}
+function plusOne(btn){let s=btn.querySelector('span');btn.classList.toggle('active');s.textContent=+s.textContent+(btn.classList.contains('active')?1:-1);}
+function toggleChat(){let a=document.getElementById('chatArea');a.style.display=a.style.display=='none'?'block':'none';}
+function sendMsg(){
+let input=document.getElementById('msgInput'),box=document.getElementById('chatBox');
+if(!input.value.trim())return;
+box.innerHTML+='<div class="msg me">'+input.value+'</div>';input.value='';box.scrollTop=box.scrollHeight;
+setTimeout(function(){box.innerHTML+='<div class="msg other">Haha sahi hai 😄</div>';box.scrollTop=box.scrollHeight;},800);
+}
+</script>
+</body>
+</html>
